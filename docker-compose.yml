@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+
+  frontend:
+    build: ./facefrontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./server
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/attendance
+    depends_on:
+      - mongo
+      - pythonapi
+
+  pythonapi:
+    build: ./python-face-api
+    ports:
+      - "8000:8000"
+
+  mongo:
+    image: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
